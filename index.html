@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <style>
+        :root {
+            --neon-blue: #00f3ff;
+            --dark-bg: rgba(10, 15, 25, 0.9);
+        }
+
+        body { background: transparent !important; }
+
+
+        /* Container Flutuante */
+        .os_amigos-menu {
+            width: 250px;
+            background: var(--dark-bg);
+            border: 2px solid var(--neon-blue);
+            border-radius: 10px;
+            padding: 15px;
+            color: white;
+            box-shadow: 0 0 20px var(--neon-blue);
+            position: absolute;
+            cursor: move;
+            user-select: none;
+        }
+
+        .header {
+            text-align: center;
+            font-weight: bold;
+            letter-spacing: 2px;
+            border-bottom: 1px solid var(--neon-blue);
+            margin-bottom: 15px;
+            padding-bottom: 5px;
+            color: var(--neon-blue);
+            text-transform: uppercase;
+        }
+
+        .function-group { margin-bottom: 12px; }
+
+        /* Switches Estilizados */
+        .switch {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 8px 0;
+        }
+
+        input[type="checkbox"] {
+            accent-color: var(--neon-blue);
+            width: 18px;
+            height: 18px;
+        }
+
+        /* Slider para ESP */
+        .slider-container { margin-top: 10px; }
+        
+        input[type="range"] {
+            width: 100%;
+            background: #222;
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 15px;
+            height: 15px;
+            background: var(--neon-blue);
+            cursor: pointer;
+        }
+
+        .label-text { font-size: 13px; text-transform: uppercase; }
+    </style>
+</head>
+<body>
+
+<div class="os_amigos-menu" id="menu">
+    <div class="header">Painel Rick // V1</div>
+
+    <div class="switch">
+        <span class="label-text">Direcionamento</span>
+        <input type="checkbox">
+    </div>
+
+    <div class="switch">
+        <span class="label-text">Fixação</span>
+        <input type="checkbox">
+    </div>
+
+    <div class="switch">
+        <span class="label-text">Estabilizador</span>
+        <input type="checkbox">
+    </div>
+
+    <hr style="border: 0.5px solid #333;">
+
+    <div class="slider-container">
+        <div class="switch">
+            <span class="label-text">Escaneamento</span>
+            <span id="esp-val">50</span>
+        </div>
+        <input type="range" min="0" max="100" value="50" oninput="document.getElementById('esp-val').innerText = this.value">
+    </div>
+
+    <div class="switch">
+        <span class="label-text">Otimização FPS</span>
+        <input type="checkbox" checked>
+    </div>
+    
+    <div class="switch">
+        <span class="label-text">Filtro Noturno</span>
+        <input type="checkbox">
+    </div>
+</div>
+
+<script>
+    // Lógica para arrastar o menu na tela
+    const menu = document.getElementById("menu");
+    let isDragging = false;
+    let offsetX, offsetY;
+
+    menu.addEventListener("mousedown", (e) => {
+        isDragging = true;
+        offsetX = e.clientX - menu.offsetLeft;
+        offsetY = e.clientY - menu.offsetTop;
+    });
+
+    document.addEventListener("mousemove", (e) => {
+        if (isDragging) {
+            menu.style.left = (e.clientX - offsetX) + "px";
+            menu.style.top = (e.clientY - offsetY) + "px";
+        }
+    });
+
+    document.addEventListener("mouseup", () => isDragging = false);
+</script>
+
+</body>
+</html>
+
